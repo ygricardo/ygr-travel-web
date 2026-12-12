@@ -145,6 +145,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .qr button,.qr a{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--sea);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .qr .pri{background:var(--coral);border-color:var(--coral);color:#fff}
 .cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+.ty{display:flex;gap:4px;padding:14px 16px}
+.ty i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:tyb 1s infinite}
+.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}
+@keyframes tyb{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.cnudge{position:fixed;right:16px;bottom:86px;z-index:19;max-width:260px;padding:12px 14px;border-radius:14px 14px 4px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer}
 .cin input{flex:1}
 .cin button{min-width:48px;border-radius:12px;border:0;background:var(--sea);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -388,46 +393,82 @@ document.getElementById('again').addEventListener('click',()=>{ok.classList.remo
 // ---------- chatbot guiado ----------
 const cbox=document.getElementById('cbox'),clog=document.getElementById('clog'),cbOpen=document.getElementById('cbOpen'),cinp=document.getElementById('cinp');
 let step=null,lead={},started=false;
-const add=(t,who)=>{const d=document.createElement('div');d.className='m '+who;d.textContent=t;clog.append(d);clog.scrollTop=clog.scrollHeight};
-const opts=(list)=>{const q=document.createElement('div');q.className='qr';list.forEach(o=>{let el;if(o.href){el=document.createElement('a');el.href=o.href;el.target='_blank';el.rel='noopener'}else{el=document.createElement('button');el.type='button';el.addEventListener('click',()=>{q.remove();add(o.l,'u');o.f()})}el.textContent=o.l;if(o.pri)el.className='pri';q.append(el)});clog.append(q);clog.scrollTop=clog.scrollHeight};
-const bot=(t,list)=>{setTimeout(()=>{add(t,'b');if(list)opts(list)},250)};
-const menu=()=>bot('¿En qué te ayudo?',[{l:'Cotizar un viaje',f:quote,pri:1},{l:'Ver destinos',f:dests},{l:'Precios',f:()=>ans('precio')},{l:'Pasaporte y requisitos',f:()=>ans('pasaporte')},{l:'Hablar con una persona',f:human}]);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const scr=()=>{clog.scrollTop=clog.scrollHeight};
+const add=(t,who)=>{const d=document.createElement('div');d.className='m '+who;d.textContent=t;clog.append(d);scr()};
+const opts=(list)=>{const q=document.createElement('div');q.className='qr';list.forEach(o=>{const el=document.createElement('button');el.type='button';el.addEventListener('click',()=>{clog.querySelectorAll('.qr').forEach(x=>x.remove());add(o.l,'u');o.f()});el.textContent=o.l;if(o.pri)el.className='pri';q.append(el)});clog.append(q);scr()};
+// Muestra "escribiendo…" y luego el mensaje; el tiempo depende del largo del texto.
+let q=Promise.resolve();
+const bot=(t,list)=>{q=q.then(()=>new Promise(res=>{const ty=document.createElement('div');ty.className='m b ty';ty.setAttribute('aria-label','Escribiendo');ty.innerHTML='<i></i><i></i><i></i>';clog.append(ty);scr();
+ setTimeout(()=>{ty.remove();add(t,'b');if(list)opts(list);res()},Math.min(1000,300+t.length*4))}))};
+const back=[{l:'Cotizar un viaje',f:()=>quote(),pri:1},{l:'Otra pregunta',f:()=>menu()}];
+const menu=()=>bot('¿En qué te ayudo?',[{l:'Cotizar un viaje',f:()=>quote(),pri:1},{l:'Ver paquetes',f:browse},{l:'Precios',f:()=>ans('precio')},{l:'Pasaporte y requisitos',f:()=>ans('pasaporte')},{l:'Más preguntas',f:more},{l:'Hablar con una persona',f:human}]);
 const A={
  precio:'Precios por persona en habitación doble y sin vuelo: en el Caribe, desde US$ 1.000; en Europa, desde US$ 3.700. El precio exacto depende de fechas y hotel, y te lo damos cerrado en tu cotización.',
  pasaporte:'Si eres ciudadano de EE.UU., a Puerto Rico viajas sin pasaporte, con una identificación válida. Para República Dominicana, Cancún y Europa necesitas pasaporte vigente. Para Europa también te avisamos si hace falta el permiso ETIAS.',
- vuelo:'Los precios de la web son sin vuelo. Dinos tu ciudad de salida y te cotizamos el vuelo con el paquete.',
+ vuelo:'Los precios de la web son sin vuelo. Dinos tu ciudad de salida y te cotizamos el vuelo con el paquete. En Punta Cana, San Juan y Cancún también mostramos un precio con vuelo desde EE.UU.',
  pago:'No cobramos nada por la web. Cuando aceptas la propuesta te enviamos las formas de pago y el calendario por escrito.',
- cancel:'Las condiciones de cancelación dependen del hotel, el circuito y la aerolínea, y van detalladas en tu propuesta antes de pagar. Te recomendamos un seguro de viaje.',
+ cancel:'Las condiciones de cancelación dependen del hotel, el circuito y la aerolínea, y van detalladas en tu propuesta antes de pagar.',
+ seguro:'Te recomendamos siempre un seguro de viaje con cobertura médica y de cancelación. Podemos incluirlo en tu cotización.',
  epoca:'Caribe: de diciembre a abril hay mejor clima pero es más caro; de julio a octubre es más barato, aunque es temporada de huracanes. Europa: mayo, junio, septiembre y octubre son ideales.',
+ todo:'En Punta Cana y Cancún trabajamos con resorts todo incluido: comidas, bebidas y actividades del hotel. Te decimos qué incluye cada resort antes de reservar.',
+ luna:'¡Felicidades! Para lunas de miel preparamos habitaciones con vista al mar, cenas especiales y detalles de bienvenida. Santorini, Italia, Punta Cana y la Riviera Maya son de los favoritos.',
+ grupo:'Organizamos viajes para familias y grupos: habitaciones comunicadas, actividades para niños y precio por grupo. Cuéntanos cuántos son y las edades.',
+ medida:'Sí, armamos viajes a medida: eliges destinos, fechas, tipo de hotel y ritmo, y te enviamos una propuesta personalizada.',
+ tiempo:'Normalmente respondemos con una propuesta en menos de 24 horas.',
+ salida:'Cotizamos vuelos desde cualquier ciudad de EE.UU. Dinos desde dónde sales al pedir tu cotización.',
+ nosotros:'YGR TRAVEL es una agencia de viajes que arma paquetes y viajes a medida al Caribe y a Europa, con atención personal de principio a fin.',
  europa:'En Europa tenemos España, Italia, Grecia, Suiza, Francia y Portugal, con circuitos de 7 a 10 noches y viajes a medida combinando países.',
  caribe:'En el Caribe tenemos República Dominicana, Puerto Rico y Cancún: todo incluido, escapadas y excursiones.'
 };
-const K=[['precio',/precio|cuesta|cuánto|cuanto|caro|barato|presupuesto|cost/],['pasaporte',/pasaporte|visa|requisit|document|etias/],['vuelo',/vuelo|avión|avion|aerol/],['pago',/pag|tarjeta|cuota|plazo/],['cancel',/cancel|reembols|devol|seguro/],['epoca',/época|epoca|cuándo|cuando|temporada|clima|huracán|huracan/],['europa',/europa|españa|espana|italia|grecia|suiza|francia|portugal|roma|par[ií]s|santorini/],['caribe',/caribe|dominicana|punta cana|puerto rico|canc[uú]n|playa/]];
-const ans=k=>bot(A[k],[{l:'Cotizar un viaje',f:quote,pri:1},{l:'Otra pregunta',f:menu}]);
-const dests=()=>bot(A.caribe+'\n\n'+A.europa,[{l:'Cotizar un viaje',f:quote,pri:1},{l:'Ver paquetes en la web',f:()=>{document.getElementById('paquetes').scrollIntoView();bot('Te dejé los paquetes en pantalla. ¿Algo más?',[{l:'Cotizar un viaje',f:quote,pri:1},{l:'Menú',f:menu}])}}]);
-const human=()=>bot('Claro. Déjanos tus datos y una persona del equipo te contacta.',[{l:'Dejar mis datos',f:()=>{lead={dest:'Consulta general',fecha:'-',pax:'-',budget:'-'};step='nombre';bot('¿Cómo te llamas?')}},{l:'Mejor sigo aquí',f:menu}]);
-function quote(){lead={};bot('¡Vamos! ¿A qué zona quieres viajar?',[{l:'Caribe',f:()=>pickDest('caribe')},{l:'Europa',f:()=>pickDest('europa')},{l:'Aún no lo sé',f:()=>{lead.dest='Por definir';askDate()}}])}
+const K=[['luna',/luna de miel|aniversario|boda|pareja|romant/],['grupo',/familia|ninos|grupo|amigos/],['todo',/todo incluido|all inclusive/],['seguro',/seguro/],['cancel',/cancel|reembols|devol/],['medida',/a medida|personaliz|armar/],['tiempo',/cuanto tarda|demora|cuando responden|rapido/],['salida',/desde (miami|orlando|tampa|nueva york|new york|houston|chicago)|ciudad de salida|aeropuerto/],['vuelo',/vuelo|avion|aerol|boleto|pasaje/],['precio',/precio|cuesta|cuanto|caro|barato|presupuesto|cost|oferta/],['pasaporte',/pasaporte|visa|requisit|document|etias/],['pago',/pag|tarjeta|cuota|plazo|financ/],['epoca',/epoca|cuando ir|temporada|clima|huracan|mejor mes/],['nosotros',/quienes son|quien eres|agencia|confiable|son reales/]];
+const ans=k=>bot(A[k],back);
+const more=()=>bot('Elige un tema:',[{l:'Vuelos',f:()=>ans('vuelo')},{l:'Pagos',f:()=>ans('pago')},{l:'Cancelaciones',f:()=>ans('cancel')},{l:'Seguro de viaje',f:()=>ans('seguro')},{l:'Mejor época',f:()=>ans('epoca')},{l:'Luna de miel',f:()=>ans('luna')},{l:'Familias y grupos',f:()=>ans('grupo')},{l:'Menú',f:()=>menu()}]);
+// Paquetes dentro del chat
+const pkTxt=p=>{const d=dn(p.d);return p.t+' ('+d.n+')\n'+p.n+' noches · '+p.tag+'\n'+p.inc.map(x=>'• '+x).join('\n')+'\n\n'+rng(p.p)+' por persona, sin vuelo'+(p.f?'\nCon vuelo desde EE.UU.: desde US$ '+usd(p.f[1]):'')};
+const showPk=i=>{const p=P[i];bot(pkTxt(p),[{l:'Cotizar este paquete',pri:1,f:()=>quote(p)},{l:'Ver otros paquetes',f:browse},{l:'Menú',f:()=>menu()}])};
+const listPk=ids=>{const L=P.map((p,i)=>[p,i]).filter(([p])=>ids.includes(p.d));bot(L.length>1?'Estos son los paquetes. Toca uno para ver el detalle:':'Este es el paquete:',L.map(([p,i])=>({l:p.t+' · desde US$ '+usd(p.p[1]),f:()=>showPk(i)})).concat([{l:'Prefiero un viaje a medida',f:()=>quote()}]))};
+function browse(){bot('¿Qué zona te interesa?',[{l:'Caribe',f:()=>listPk(D.filter(d=>d.r==='caribe').map(d=>d.id))},{l:'Europa',f:()=>listPk(D.filter(d=>d.r==='europa').map(d=>d.id))}])}
+const DK=[['rd',/dominicana|punta cana|bavaro|samana|terrenas|santo domingo|rd\b/],['pr',/puerto rico|san juan|vieques|yunque/],['cun',/cancun|riviera maya|playa del carmen|tulum|chichen|mexico/],['es',/espana|madrid|barcelona|sevilla|granada/],['it',/italia|roma|florencia|venecia|toscana|amalfi/],['gr',/grecia|atenas|santorini|mykonos/],['ch',/suiza|zurich|lucerna|interlaken|alpes|zermatt/],['fr',/francia|paris|versalles|costa azul/],['pt',/portugal|lisboa|oporto|porto|algarve/]];
+const human=()=>bot('Claro. Déjanos tus datos y una persona del equipo te contacta, normalmente en menos de 24 horas.',[{l:'Dejar mis datos',pri:1,f:()=>{lead={dest:'Consulta general'};askName()}},{l:'Mejor sigo aquí',f:()=>menu()}]);
+function quote(p){lead={};if(p){lead.dest=p.t+' ('+dn(p.d).n+')';lead.n=p.n;askDate();return}
+ bot('¡Vamos! ¿A qué zona quieres viajar?',[{l:'Caribe',f:()=>pickDest('caribe')},{l:'Europa',f:()=>pickDest('europa')},{l:'Aún no lo sé',f:()=>{lead.dest='Por definir';askDate()}}])}
 function pickDest(r){bot('¿Qué destino?',[...D.filter(d=>d.r===r).map(d=>({l:d.n,f:()=>{lead.dest=d.n;askDate()}})),{l:'Varios',f:()=>{lead.dest='Varios destinos de '+R[r];askDate()}}])}
-function askDate(){step='fecha';bot('¿Cuándo te gustaría viajar y cuántas noches? Por ejemplo: "julio, 7 noches".')}
-function askPeople(){step=null;bot('¿Cuántas personas viajan?',['1','2','3 o 4','5 o más'].map(x=>({l:x,f:()=>{lead.pax=x;askBudget()}})))}
-function askBudget(){bot('¿Qué presupuesto tienes por persona, sin vuelo?',['Menos de US$ 1.000','US$ 1.000 a 2.000','US$ 2.000 a 3.500','Más de US$ 3.500','No lo sé'].map(x=>({l:x,f:()=>{lead.budget=x;step='nombre';bot('¿Cómo te llamas?')}})))}
+function askDate(){step='fecha';bot('¿Cuándo te gustaría viajar'+(lead.n?'?':' y cuántas noches?')+' Por ejemplo: "'+(lead.n?'mediados de julio':'julio, 7 noches')+'".',[{l:'Fechas flexibles',f:()=>{lead.fecha='Flexibles';askPeople()}}])}
+function askPeople(){step='pax';bot('¿Cuántas personas viajan?',['1','2','3 o 4','5 o más'].map(x=>({l:x,f:()=>{lead.pax=x;askFrom()}})))}
+function askFrom(){step='salida';bot('¿Necesitas vuelo? Si es así, ¿desde qué ciudad sales?',[{l:'Sin vuelo',f:()=>{lead.vuelo='No';askBudget()}},{l:'Miami',f:()=>{lead.vuelo='Desde Miami';askBudget()}},{l:'Orlando',f:()=>{lead.vuelo='Desde Orlando';askBudget()}},{l:'Otra ciudad: la escribo',f:()=>bot('Escribe tu ciudad de salida.')}])}
+function askBudget(){step='budget';bot('¿Qué presupuesto tienes por persona, sin vuelo?',['Menos de US$ 1.000','US$ 1.000 a 2.000','US$ 2.000 a 3.500','Más de US$ 3.500','No lo sé'].map(x=>({l:x,f:()=>{lead.budget=x;askName()}})))}
+function askName(){step='nombre';bot('¿Cómo te llamas?')}
+function askNotes(){step='notas';bot('¿Algo más que debamos saber? Por ejemplo: luna de miel, niños y edades, tipo de hotel. Escríbelo o pulsa "Nada más".',[{l:'Nada más',pri:1,f:()=>{lead.notas='';finish()}}])}
 function finish(){step=null;
- const t=['Hola YGR TRAVEL, quiero cotizar un viaje:','Destino: '+lead.dest,'Fechas: '+lead.fecha,'Viajeros: '+lead.pax,'Presupuesto por persona: '+lead.budget,'Nombre: '+lead.nombre,'Contacto: '+lead.contacto].filter(x=>!/: -$/.test(x)).join('\n');
- bot('Perfecto, '+lead.nombre+'. Este es tu resumen:\n\n'+t.split('\n').slice(1).join('\n')+'\n\nAl enviar aceptas nuestra política de privacidad (enlace al pie de la web).',[{l:'Enviar solicitud',pri:1,f:()=>{bot('Enviando…');send({origen:'Chat',nombre:lead.nombre,telefono:/@/.test(lead.contacto)?'':lead.contacto,email:/@/.test(lead.contacto)?lead.contacto:'',destino:lead.dest,mensaje:t}).then(()=>bot('¡Listo! Recibimos tu solicitud y te contactamos en menos de 24 horas.',[{l:'Volver al menú',f:menu}])).catch(()=>bot('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.',[{l:'Reintentar',f:finish,pri:1},{l:'Volver al menú',f:menu}]))}},{l:'Corregir',f:quote}]);
+ const t=['Hola YGR TRAVEL, quiero cotizar un viaje:','Destino: '+lead.dest,lead.n?'Noches: '+lead.n:'','Fechas: '+(lead.fecha||''),'Viajeros: '+(lead.pax||''),'Vuelo: '+(lead.vuelo||''),'Presupuesto por persona: '+(lead.budget||''),lead.notas?'Notas: '+lead.notas:'','Nombre: '+lead.nombre,'Contacto: '+lead.contacto].filter(x=>x&&!/: $/.test(x)).join('\n');
+ bot('Perfecto, '+lead.nombre+'. Este es tu resumen:\n\n'+t.split('\n').slice(1).join('\n')+'\n\nAl enviar aceptas nuestra política de privacidad (enlace al pie de la web).',[{l:'Enviar solicitud',pri:1,f:()=>{bot('Enviando…');send({origen:'Chat',nombre:lead.nombre,telefono:/@/.test(lead.contacto)?'':lead.contacto,email:/@/.test(lead.contacto)?lead.contacto:'',destino:lead.dest,mensaje:t}).then(()=>bot('¡Listo! Recibimos tu solicitud. Te enviamos la propuesta, normalmente en menos de 24 horas.',[{l:'Volver al menú',f:()=>menu()}])).catch(()=>bot('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.',[{l:'Reintentar',f:finish,pri:1},{l:'Volver al menú',f:()=>menu()}]))}},{l:'Empezar de nuevo',f:()=>quote()}]);
 }
 document.getElementById('cin').addEventListener('submit',e=>{e.preventDefault();const t=cinp.value.trim();if(!t)return;cinp.value='';add(t,'u');clog.querySelectorAll('.qr').forEach(q=>q.remove());
- if(step==='fecha'){lead.fecha=t;askPeople();return}
+ const low=norm(t);
+ if(step==='fecha'){lead.fecha=t.slice(0,80);askPeople();return}
+ if(step==='pax'){lead.pax=t.slice(0,40);askFrom();return}
+ if(step==='salida'){lead.vuelo=/^(no|sin)/.test(low)?'No':'Desde '+t.slice(0,60);askBudget();return}
+ if(step==='budget'){lead.budget=t.slice(0,40);askName();return}
  if(step==='nombre'){lead.nombre=t.slice(0,60);step='contacto';bot('Gracias, '+lead.nombre+'. ¿A qué teléfono o email te enviamos la propuesta?');return}
- if(step==='contacto'){if(!/@|\d{7,}/.test(t.replace(/[\s()-]/g,''))){bot('No parece un teléfono ni un email. ¿Me lo escribes de nuevo?');return}lead.contacto=t.slice(0,80);finish();return}
- const low=t.toLowerCase();
- if(/cotiz|reserv|quiero (ir|viajar)|paquete|viaje a medida/.test(low)){quote();return}
- if(/persona|agente|humano|llam|tel[eé]fono|contact/.test(low)){human();return}
- if(/^(hola|buenas|hey|saludos)/.test(low)){bot('¡Hola! Soy el asistente de YGR TRAVEL.');menu();return}
- const hit=K.find(([k,re])=>re.test(low));
- if(hit){ans(hit[0]);return}
- bot('No tengo esa respuesta, pero una persona del equipo sí.',[{l:'Hablar con una persona',f:human},{l:'Cotizar un viaje',f:quote,pri:1},{l:'Menú',f:menu}]);
+ if(step==='contacto'){const c=t.replace(/[\s().-]/g,'');if(!(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(t.trim())||/^\+?\d{10,15}$/.test(c))){bot('No parece un teléfono de 10 dígitos ni un email válido. ¿Me lo escribes de nuevo?');return}lead.contacto=t.slice(0,80);if(lead.dest==='Consulta general'){step='notas';bot('¿Sobre qué quieres que te contactemos?');return}askNotes();return}
+ if(step==='notas'){lead.notas=t.slice(0,500);finish();return}
+ if(/^(gracias|ok|vale|perfecto|genial)\b/.test(low)){bot('¡Con gusto! ¿Algo más?',back);return}
+ if(/^(hola|buenas|hey|saludos|buen dia)/.test(low)&&low.length<20){bot('¡Hola! Soy el asistente de YGR TRAVEL.');menu();return}
+ if(/cotiz|reserv|quiero (ir|viajar)|me interesa/.test(low)){const d=DK.find(([id,re])=>re.test(low));if(d){lead={dest:dn(d[0]).n};askDate();return}quote();return}
+ if(/persona|agente|humano|asesor|llam|telefono|contact|whats/.test(low)){human();return}
+ const hit=K.find(([k,re])=>re.test(low)),ds=DK.filter(([id,re])=>re.test(low)).map(([id])=>id);
+ if(hit&&!(ds.length&&hit[0]==='precio')){ans(hit[0]);return}
+ if(ds.length){const d=dn(ds[0]);bot(d.n+': '+d.h.join(', ')+'. Paquetes desde US$ '+usd(fromD(d.id))+' por persona, sin vuelo.');listPk(ds);return}
+ if(/europa/.test(low)){bot(A.europa);listPk(D.filter(d=>d.r==='europa').map(d=>d.id));return}
+ if(/caribe|playa/.test(low)){bot(A.caribe);listPk(D.filter(d=>d.r==='caribe').map(d=>d.id));return}
+ if(/paquete|destino|ofert/.test(low)){browse();return}
+ bot('No tengo esa respuesta, pero una persona del equipo sí.',[{l:'Hablar con una persona',f:human},{l:'Cotizar un viaje',f:()=>quote(),pri:1},{l:'Menú',f:()=>menu()}]);
 });
-const openCb=on=>{cbox.classList.toggle('on',on);cbOpen.setAttribute('aria-expanded',on);if(on){if(!started){started=true;bot('¡Hola! Soy el asistente de YGR TRAVEL. Te ayudo a encontrar tu viaje al Caribe o a Europa.');menu()}cinp.focus()}};
+const openCb=on=>{cbox.classList.toggle('on',on);cbOpen.setAttribute('aria-expanded',on);nudge.remove();if(on){if(!started){started=true;bot('¡Hola! Soy el asistente de YGR TRAVEL. Te ayudo a encontrar tu viaje al Caribe o a Europa, o a armarlo a tu medida.');menu()}cinp.focus()}};
+// Aviso suave una sola vez, a los 25 segundos
+const nudge=document.createElement('button');nudge.type='button';nudge.className='cnudge';nudge.textContent='¿Buscas viaje? Te ayudo a cotizarlo en 1 minuto.';nudge.addEventListener('click',()=>openCb(true));
+if(!sessionStorage.getItem('ygrNudge'))setTimeout(()=>{if(!started){sessionStorage.setItem('ygrNudge','1');document.body.append(nudge)}},25000);
 cbOpen.addEventListener('click',()=>openCb(!cbox.classList.contains('on')));
 document.getElementById('ctChat').addEventListener('click',()=>openCb(true));
 document.getElementById('cbClose').addEventListener('click',()=>{openCb(false);cbOpen.focus()});
