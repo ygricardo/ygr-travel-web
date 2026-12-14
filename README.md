@@ -1,5 +1,4 @@
 # YGR travel
 
-Web estática de la agencia YGR TRAVEL. Netlify publica la rama main automáticamente.
+Web estática de la agencia YGR TRAVEL. Cloudflare Pages publica la rama main automáticamente. Las solicitudes llegan al correo con Web3Forms.
 
-Cambios: se editan aquí y se publican al hacer push a main.

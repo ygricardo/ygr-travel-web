@@ -287,8 +287,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<form name="solicitud" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="origen"><input name="nombre"><input name="telefono"><input name="email"><input name="destino"><textarea name="mensaje"></textarea><input name="bot-field"></form>
-
 <footer class="band" style="padding-block:28px">
   <div class="wrap"><span>© 2026 YGR TRAVEL. Viajes al Caribe y a Europa, a tu medida.</span><a href="privacidad.html" style="color:inherit">Aviso legal y privacidad</a></div>
 </footer>
@@ -309,8 +307,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 {
-// Envío al correo: en Netlify, el formulario oculto "solicitud" recibe los datos y Netlify los manda por email.
-const send=async d=>{const b=new URLSearchParams({'form-name':'solicitud',...d});const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()});if(!r.ok)throw new Error(r.status)};
+// Envío al correo con Web3Forms (gratis): la clave se crea en web3forms.com con el correo que recibe las solicitudes.
+const W3F_KEY='PENDIENTE';
+const send=async d=>{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:'Nueva solicitud YGR travel ('+d.origen+'): '+d.nombre,from_name:'Web YGR travel',botcheck:'',...d})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||r.status)};
 
 const usd=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 const rng=r=>'Desde US$ '+usd(r[1]);
