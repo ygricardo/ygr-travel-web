@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YGR TRAVEL</title>
+<link rel="alternate" hreflang="es" href="/">
+<link rel="alternate" hreflang="en" href="/en.html">
 <meta name="claude:search" content="Sitio web de una agencia de viajes con paquetes turísticos y viajes a medida al Caribe (República Dominicana, Puerto Rico, Cancún) y Europa (España, Italia, Grecia, Suiza, Francia, Portugal). El visitante ve destinos con fotos, paquetes con precios orientativos, preguntas frecuentes y envía una solicitud de viaje por formulario o con un chatbot asistente; el contacto es solo por formulario.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-6 2 72 76%22%3E%3Crect x=%228%22 y=%226%22 width=%2244%22 height=%2268%22 rx=%2222%22 fill=%22%230b2530%22/%3E%3Cpath d=%22M8 50h44v2H8z%22 fill=%22%23fff%22 opacity=%22.35%22/%3E%3Cpath d=%22M8 64 L46 34 L50 35.5 L20 72 L8 72z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M46 34 L48 22 L51.5 22.5 L50 35.5z%22 fill=%22%23ff5a3c%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +46,11 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 nav .links a{text-decoration:none;opacity:.9;padding:10px 0}
 nav .links a:hover{opacity:1;text-decoration:underline}
-@media(max-width:820px){nav .links{display:none}nav .btn{margin-left:auto}}
+nav .lang{color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center}
+nav .lang:hover{background:rgba(255,255,255,.12)}
+@media(max-width:820px){nav .links{display:none}nav .lang{margin-left:auto}}
+@media(max-width:480px){nav .wrap{gap:8px}nav .btn{padding:0 14px;font-size:14px;min-height:42px}nav .lang{padding:0 10px;min-height:38px}.wm{font-size:22px}.logo svg{width:24px;height:34px}}
+nav .sm{display:none}@media(max-width:400px){nav .lg{display:none}nav .sm{display:inline}}
 
 /* hero */
 .hero{position:relative;color:#fff;min-height:clamp(460px,72vh,720px);display:flex;align-items:flex-end}
@@ -172,7 +178,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </div>
-    <a class="btn c" href="#a-medida">Pide tu cotización</a>
+    <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="btn c" href="#a-medida"><span class="lg">Pide tu cotización</span><span class="sm">Cotizar</span></a>
   </div>
 </nav>
 
