@@ -309,7 +309,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 // Envío al correo con Web3Forms (gratis): la clave se crea en web3forms.com con el correo que recibe las solicitudes.
 const W3F_KEY='fef831d1-2b8f-4f16-9380-5482c96d4cc6';
-const send=async d=>{const fd=new FormData();Object.entries({access_key:W3F_KEY,subject:'Nueva solicitud YGR travel ('+d.origen+'): '+d.nombre,from_name:'Web YGR travel',...d}).forEach(([k,v])=>fd.append(k,v));const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||r.status)};
+const w3fData=d=>({access_key:W3F_KEY,subject:'Nueva solicitud YGR travel ('+d.origen+'): '+d.nombre,from_name:'Web YGR travel',...d});
+// Plan B: envío clásico de formulario (sin fetch). Web3Forms devuelve al visitante a la web con ?enviado=1.
+const sendNative=d=>{const fm=document.createElement('form');fm.method='POST';fm.action='https://api.web3forms.com/submit';fm.style.display='none';
+ Object.entries({...w3fData(d),redirect:location.origin+location.pathname+'?enviado=1#contacto'}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.append(i)});
+ document.body.append(fm);fm.submit();return new Promise(()=>{})};
+const send=async d=>{try{const fd=new FormData();Object.entries(w3fData(d)).forEach(([k,v])=>fd.append(k,v));
+ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd});const j=await r.json().catch(()=>({}));
+ if(!r.ok||!j.success)throw new Error((j.message||'')+' '+r.status)}catch(e){console.error('Envío por fetch falló, uso formulario clásico:',e);return sendNative(d)}};
+if(new URLSearchParams(location.search).get('enviado')==='1'){history.replaceState(null,'',location.pathname+'#contacto');
+ const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:30;background:#0a6e7d;color:#fff;padding:14px 20px;border-radius:14px;font:600 16px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center';
+ t.textContent=document.documentElement.lang==='en'?'Request sent! We will contact you, usually within 24 hours.':'¡Solicitud enviada! Te contactamos, normalmente en menos de 24 horas.';document.body.append(t);setTimeout(()=>t.remove(),8000)}
 
 const usd=n=>String(n).replace(/\B(?=(\d{3})+$)/g,',');
 const rng=r=>'From US$ '+usd(r[1]);
