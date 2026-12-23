@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YGR TRAVEL | Caribbean and Europe trips</title>
-<link rel="alternate" hreflang="es" href="/">
-<link rel="alternate" hreflang="en" href="/en.html">
+<meta name="description" content="Vacation packages and custom trips to the Dominican Republic, Puerto Rico, Cancún and Europe, departing from the United States. Request a free quote.">
+<link rel="canonical" href="https://ygr-travel-web.ygricardo1990.workers.dev/en">
+<link rel="alternate" hreflang="es" href="https://ygr-travel-web.ygricardo1990.workers.dev/">
+<link rel="alternate" hreflang="en" href="https://ygr-travel-web.ygricardo1990.workers.dev/en">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YGR TRAVEL">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="YGR TRAVEL | Caribbean and Europe trips">
+<meta property="og:description" content="Vacation packages and custom trips to the Dominican Republic, Puerto Rico, Cancún and Europe, departing from the United States. Request a free quote.">
+<meta property="og:url" content="https://ygr-travel-web.ygricardo1990.workers.dev/en">
+<meta property="og:image" content="https://ygr-travel-web.ygricardo1990.workers.dev/img/hero-punta-cana.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="English version of a travel agency website with vacation packages and custom trips to the Caribbean (Dominican Republic, Puerto Rico, Cancún) and Europe (Spain, Italy, Greece, Switzerland, France, Portugal). Visitors browse destinations with photos, packages with estimated prices and FAQs, and send a trip request through a form or a chatbot assistant; contact is by form only.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-6 2 72 76%22%3E%3Crect x=%228%22 y=%226%22 width=%2244%22 height=%2268%22 rx=%2222%22 fill=%22%230b2530%22/%3E%3Cpath d=%22M8 50h44v2H8z%22 fill=%22%23fff%22 opacity=%22.35%22/%3E%3Cpath d=%22M8 64 L46 34 L50 35.5 L20 72 L8 72z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M46 34 L48 22 L51.5 22.5 L50 35.5z%22 fill=%22%23ff5a3c%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +26,7 @@
 --sea:#0a6e7d;--deep:#063f4a;--sand:light-dark(#f5f1ea,#0d2a31);--coral:#ff5a3c;--line:light-dark(#dbe7e8,#1d4049);--card:light-dark(#fff,#0c2830)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
@@ -86,8 +97,8 @@ nav .sm{display:none}@media(max-width:400px){nav .lg{display:none}nav .sm{displa
 .p .ph{aspect-ratio:16/9}
 .p .in{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .p .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-.tag{font-size:13px;font-weight:600;color:var(--sea);background:light-dark(#e2f3f4,#0f3a43);padding:4px 10px;border-radius:999px}
-:root[data-theme=dark] .tag{color:#7fd6de}
+.tag{font-size:13px;font-weight:600;color:light-dark(#0a6e7d,#7fd6de);background:light-dark(#e2f3f4,#0f3a43);padding:4px 10px;border-radius:999px}
+
 .p h3{font-size:21px}
 .p ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
 .price{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
@@ -136,6 +147,7 @@ textarea{min-height:100px;resize:vertical}
 footer{background:var(--deep);color:#cfe7ea;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cbtn{position:fixed;right:16px;bottom:16px;z-index:20;height:58px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:600 16px Inter,sans-serif;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+@media(max-width:600px){.cbtn{width:58px;padding:0;justify-content:center}.cbtn span{display:none}}
 .cbox{position:fixed;right:16px;bottom:86px;z-index:20;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 110px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
 .cbox.on{display:flex}
 .chd{background:var(--deep);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
@@ -291,7 +303,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap"><span>© 2026 YGR TRAVEL. Trips to the Caribbean and Europe, tailored to you.</span><a href="privacy.html" style="color:inherit">Legal notice and privacy</a></div>
 </footer>
 
-<button class="cbtn" id="cbOpen" type="button" aria-expanded="false" aria-controls="cbox">
+<button class="cbtn" id="cbOpen" type="button" aria-label="Need help?" aria-expanded="false" aria-controls="cbox">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
   <span>Need help?</span>
 </button>
@@ -316,7 +328,7 @@ const sendNative=d=>{const fm=document.createElement('form');fm.method='POST';fm
  document.body.append(fm);fm.submit();return new Promise(()=>{})};
 const send=async d=>{try{const fd=new FormData();Object.entries(w3fData(d)).forEach(([k,v])=>fd.append(k,v));
  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd});const j=await r.json().catch(()=>({}));
- if(!r.ok||!j.success)throw new Error((j.message||'')+' '+r.status)}catch(e){console.error('Envío por fetch falló, uso formulario clásico:',e);return sendNative(d)}};
+ if(!r.ok||!j.success)throw Object.assign(new Error((j.message||'')+' '+r.status),{rejected:true})}catch(e){if(e.rejected||!navigator.onLine)throw e;console.error('Envío por fetch falló, uso formulario clásico:',e);return sendNative(d)}};
 if(new URLSearchParams(location.search).get('enviado')==='1'){history.replaceState(null,'',location.pathname+'#contacto');
  const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:30;background:#0a6e7d;color:#fff;padding:14px 20px;border-radius:14px;font:600 16px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center';
  t.textContent=document.documentElement.lang==='en'?'Request sent! We will contact you, usually within 24 hours.':'¡Solicitud enviada! Te contactamos, normalmente en menos de 24 horas.';document.body.append(t);setTimeout(()=>t.remove(),8000)}
@@ -389,11 +401,15 @@ pkList.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)
  const x=document.getElementById('fx');if(!x.value.includes(p.t))x.value=('I am interested in the "'+p.t+'" package. '+x.value).trim();
  document.getElementById('a-medida').scrollIntoView();document.getElementById('fname').focus({preventScroll:true});});
 const v=id=>document.getElementById(id).value.trim();
+const today=()=>new Date().toLocaleDateString('en-CA');
+document.getElementById('fd').min=today();
 let text='';
 f.addEventListener('submit',e=>{e.preventDefault();
  const dest=[...chips.querySelectorAll('input:checked')].map(c=>c.value);
  const miss=[];if(!v('fname'))miss.push('your name');if(!v('fp')&&!v('fe'))miss.push('a phone number or email');
  if(miss.length){err.textContent='Please add '+miss.join(' and ')+'.';err.hidden=false;return}
+ const bad=v('fe')&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v('fe'))?['fe','Please check your email address: it looks incomplete.']:v('fp')&&v('fp').replace(/\D/g,'').length<10?['fp','Please check your phone number: it needs at least 10 digits.']:v('fd')&&v('fd')<today()?['fd','The departure date has already passed.']:null;
+ if(bad){err.textContent=bad[1];err.hidden=false;document.getElementById(bad[0]).focus();return}
  err.hidden=true;
  const fecha=v('fd')?(([y,m,d])=>m+'/'+d+'/'+y)(v('fd').split('-')):'Flexible';
  text=['Hi YGR TRAVEL, I would like a quote:','Destination: '+(dest.join(', ')||'To be decided'),'Departure: '+fecha+' · '+v('fn')+' nights','Travelers: '+v('fa')+' adults, '+v('fk')+' children','Type: '+v('ft'),'Budget per person: US$ '+v('fb'),'Flights: '+v('fv')+(v('fc')?' from '+v('fc'):''),v('fx')?'Notes: '+v('fx'):'','Name: '+v('fname'),v('fp')?'Phone: '+v('fp'):'',v('fe')?'Email: '+v('fe'):''].filter(Boolean).join('\n');
