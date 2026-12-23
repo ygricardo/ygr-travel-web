@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YGR TRAVEL</title>
-<link rel="alternate" hreflang="es" href="/">
-<link rel="alternate" hreflang="en" href="/en.html">
+<title>YGR TRAVEL | Viajes al Caribe y a Europa a medida</title>
+<meta name="description" content="Paquetes y viajes a medida a República Dominicana, Puerto Rico, Cancún y Europa, saliendo desde Estados Unidos. Pide tu cotización sin compromiso.">
+<link rel="canonical" href="https://ygr-travel-web.ygricardo1990.workers.dev/">
+<link rel="alternate" hreflang="es" href="https://ygr-travel-web.ygricardo1990.workers.dev/">
+<link rel="alternate" hreflang="en" href="https://ygr-travel-web.ygricardo1990.workers.dev/en">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YGR TRAVEL">
+<meta property="og:locale" content="es_US">
+<meta property="og:title" content="YGR TRAVEL | Viajes al Caribe y a Europa a medida">
+<meta property="og:description" content="Paquetes y viajes a medida a República Dominicana, Puerto Rico, Cancún y Europa, saliendo desde Estados Unidos. Pide tu cotización sin compromiso.">
+<meta property="og:url" content="https://ygr-travel-web.ygricardo1990.workers.dev/">
+<meta property="og:image" content="https://ygr-travel-web.ygricardo1990.workers.dev/img/hero-punta-cana.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Sitio web de una agencia de viajes con paquetes turísticos y viajes a medida al Caribe (República Dominicana, Puerto Rico, Cancún) y Europa (España, Italia, Grecia, Suiza, Francia, Portugal). El visitante ve destinos con fotos, paquetes con precios orientativos, preguntas frecuentes y envía una solicitud de viaje por formulario o con un chatbot asistente; el contacto es solo por formulario.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-6 2 72 76%22%3E%3Crect x=%228%22 y=%226%22 width=%2244%22 height=%2268%22 rx=%2222%22 fill=%22%230b2530%22/%3E%3Cpath d=%22M8 50h44v2H8z%22 fill=%22%23fff%22 opacity=%22.35%22/%3E%3Cpath d=%22M8 64 L46 34 L50 35.5 L20 72 L8 72z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M46 34 L48 22 L51.5 22.5 L50 35.5z%22 fill=%22%23ff5a3c%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +26,7 @@
 --sea:#0a6e7d;--deep:#063f4a;--sand:light-dark(#f5f1ea,#0d2a31);--coral:#ff5a3c;--line:light-dark(#dbe7e8,#1d4049);--card:light-dark(#fff,#0c2830)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
@@ -31,7 +42,6 @@ img{max-width:100%}
 .btn.w{background:#fff;color:var(--deep)}
 .btn.o{background:transparent;border:2px solid currentColor}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
-.draft{background:#ffb703;color:#2a1a00;font-size:14px;text-align:center;padding:8px 16px}
 
 /* foto con respaldo: si falta la imagen se ve el degradado del destino */
 .ph{position:relative;overflow:hidden;background:var(--g,linear-gradient(135deg,#0a6e7d,#063f4a))}
@@ -86,8 +96,8 @@ nav .sm{display:none}@media(max-width:400px){nav .lg{display:none}nav .sm{displa
 .p .ph{aspect-ratio:16/9}
 .p .in{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .p .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-.tag{font-size:13px;font-weight:600;color:var(--sea);background:light-dark(#e2f3f4,#0f3a43);padding:4px 10px;border-radius:999px}
-:root[data-theme=dark] .tag{color:#7fd6de}
+.tag{font-size:13px;font-weight:600;color:light-dark(#0a6e7d,#7fd6de);background:light-dark(#e2f3f4,#0f3a43);padding:4px 10px;border-radius:999px}
+
 .p h3{font-size:21px}
 .p ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
 .price{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
@@ -109,11 +119,6 @@ form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(20
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
 input,select,textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:100px;resize:vertical}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.chips label{flex-direction:row;align-items:center;gap:8px;font-weight:500;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
-.chips input{width:auto;min-height:0}
-.chips label:has(input:checked){border-color:var(--sea);background:light-dark(#e2f3f4,#0f3a43)}
-.grp{font-size:13px;color:var(--soft);font-weight:600;margin-top:8px}
 .err{color:#c0262d;font-size:14px;font-weight:600}
 :root[data-theme=dark] .err{color:#ff8a8a}
 #ok{display:none;background:var(--card);color:var(--ink);border-radius:22px;padding:28px}
@@ -136,6 +141,7 @@ textarea{min-height:100px;resize:vertical}
 footer{background:var(--deep);color:#cfe7ea;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cbtn{position:fixed;right:16px;bottom:16px;z-index:20;height:58px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:600 16px Inter,sans-serif;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+@media(max-width:600px){.cbtn{width:58px;padding:0;justify-content:center}.cbtn span{display:none}}
 .cbox{position:fixed;right:16px;bottom:86px;z-index:20;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 110px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
 .cbox.on{display:flex}
 .chd{background:var(--deep);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
@@ -162,8 +168,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-
-<div class="draft" role="status"><strong>Sitio en desarrollo.</strong> Estamos terminando nuestra web; algunos contenidos pueden cambiar.</div>
 
 <nav>
   <div class="wrap">
@@ -238,20 +242,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div>
       <form id="f" novalidate>
-        <div class="full"><span style="font-weight:600;font-size:14px">Destino</span><div id="dchips"></div></div>
-        <label>Fecha de salida aproximada<input type="date" id="fd"></label>
-        <label>Noches<input type="number" id="fn" min="1" max="60" value="7"></label>
-        <label>Adultos<input type="number" id="fa" min="1" max="40" value="2"></label>
-        <label>Niños<input type="number" id="fk" min="0" max="20" value="0"></label>
-        <label>Tipo de viaje<select id="ft"><option>Playa y descanso</option><option>Ciudades y cultura</option><option>Luna de miel</option><option>Familia</option><option>Aventura y naturaleza</option><option>Grupo o empresa</option></select></label>
-        <label>Presupuesto por persona (US$)<select id="fb"><option>Menos de 1.000</option><option selected>1.000 a 2.000</option><option>2.000 a 3.500</option><option>Más de 3.500</option><option>Aún no lo sé</option></select></label>
-        <label>¿Incluimos vuelo?<select id="fv"><option>Sí, cotizar vuelo</option><option>No, ya lo tengo</option></select></label>
-        <label>Ciudad de salida<input id="fc" placeholder="Ej. Miami, Nueva York, Orlando"></label>
         <label>Nombre<input id="fname" autocomplete="name" required></label>
-        <label>Teléfono<input id="fp" type="tel" autocomplete="tel"></label>
-        <label class="full">Email<input id="fe" type="email" autocomplete="email"></label>
-        <label class="full">Algo más que debamos saber<textarea id="fx" placeholder="Hotel que te gusta, celebraciones, movilidad reducida…"></textarea></label>
-        <p class="err full" id="ferr" hidden></p>
+        <label>Teléfono o email<input id="fct" autocomplete="email" placeholder="Ej. 305 555 0100 o ana@correo.com" required></label>
+        <label>Destino<select id="fdest"></select></label>
+        <label>Presupuesto por persona, sin vuelo<select id="fb"><option>Aún no lo sé</option><option>Menos de US$ 1.500</option><option>US$ 1.500 a 3.000</option><option>US$ 3.000 a 5.000</option><option>Más de US$ 5.000</option></select></label>
+        <label>¿Cuándo y cuántas noches?<input id="fd" autocomplete="off" placeholder="Ej. mediados de julio, 7 noches"></label>
+        <label>¿Cuántos viajan?<input id="fa" autocomplete="off" placeholder="Ej. 2 adultos y 1 niño de 6 años"></label>
+        <label class="full">Algo más que debamos saber (opcional)<textarea id="fx" placeholder="Ciudad de salida si quieres vuelo, tipo de hotel, luna de miel…"></textarea></label>
+        <p class="err full" id="ferr" role="alert" hidden></p>
         <div class="full"><button class="btn c" type="submit" style="width:100%">Enviar solicitud</button><p style="font-size:13px;color:var(--soft);margin:10px 0 0">Al enviar aceptas nuestra <a href="privacidad.html" style="color:var(--sea)">política de privacidad</a>. Solo usamos tus datos para preparar tu viaje.</p></div>
       </form>
       <div id="ok" role="status">
@@ -275,7 +273,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <details><summary>¿Qué pasa si tengo que cancelar?</summary><p>Depende del hotel, del circuito y de la aerolínea. Las condiciones de cancelación van detalladas en cada propuesta antes de que pagues. Te recomendamos contratar un seguro de viaje.</p></details>
       <details><summary>¿Cuál es la mejor época para viajar?</summary><p>Al Caribe, de diciembre a abril hay mejor clima pero los precios suben entre un 40 y un 60 %; de julio a octubre es más barato, aunque coincide con la temporada de huracanes. A Europa, mayo, junio, septiembre y octubre combinan buen tiempo y menos gente que julio y agosto.</p></details>
     </div>
-    <p class="note">Las respuestas sobre pagos y cancelación son provisionales, pendientes de las políticas de la agencia.</p>
   </div>
 </section>
 
@@ -291,7 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap"><span>© 2026 YGR TRAVEL. Viajes al Caribe y a Europa, a tu medida.</span><a href="privacidad.html" style="color:inherit">Aviso legal y privacidad</a></div>
 </footer>
 
-<button class="cbtn" id="cbOpen" type="button" aria-expanded="false" aria-controls="cbox">
+<button class="cbtn" id="cbOpen" type="button" aria-label="¿Te ayudamos?" aria-expanded="false" aria-controls="cbox">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
   <span>¿Te ayudamos?</span>
 </button>
@@ -309,17 +306,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 // Envío al correo con Web3Forms (gratis): la clave se crea en web3forms.com con el correo que recibe las solicitudes.
 const W3F_KEY='fef831d1-2b8f-4f16-9380-5482c96d4cc6';
-const w3fData=d=>({access_key:W3F_KEY,subject:'Nueva solicitud YGR travel ('+d.origen+'): '+d.nombre,from_name:'Web YGR travel',...d});
+const w3fData=d=>({access_key:W3F_KEY,subject:'Nueva solicitud YGR travel ('+d.origen+'): '+d.nombre+' #'+d.ref,from_name:'Web YGR travel',...Object.fromEntries(Object.entries(d).filter(([k,v])=>v&&k!=='t'))});
 // Plan B: envío clásico de formulario (sin fetch). Web3Forms devuelve al visitante a la web con ?enviado=1.
 const sendNative=d=>{const fm=document.createElement('form');fm.method='POST';fm.action='https://api.web3forms.com/submit';fm.style.display='none';
- Object.entries({...w3fData(d),redirect:location.origin+location.pathname+'?enviado=1#contacto'}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.append(i)});
+ Object.entries({...w3fData(d),redirect:location.origin+location.pathname+'?enviado=1&ref='+d.ref+'#contacto'}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.append(i)});
  document.body.append(fm);fm.submit();return new Promise(()=>{})};
-const send=async d=>{try{const fd=new FormData();Object.entries(w3fData(d)).forEach(([k,v])=>fd.append(k,v));
- const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd});const j=await r.json().catch(()=>({}));
- if(!r.ok||!j.success)throw new Error((j.message||'')+' '+r.status)}catch(e){console.error('Envío por fetch falló, uso formulario clásico:',e);return sendNative(d)}};
-if(new URLSearchParams(location.search).get('enviado')==='1'){history.replaceState(null,'',location.pathname+'#contacto');
- const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:30;background:#0a6e7d;color:#fff;padding:14px 20px;border-radius:14px;font:600 16px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center';
- t.textContent=document.documentElement.lang==='en'?'Request sent! We will contact you, usually within 24 hours.':'¡Solicitud enviada! Te contactamos, normalmente en menos de 24 horas.';document.body.append(t);setTimeout(()=>t.remove(),8000)}
+// Envío fiable: cada solicitud se guarda en el navegador antes de enviarla y solo se borra cuando Web3Forms confirma.
+// Si falla: 3 intentos, luego formulario clásico (si algo bloquea fetch) y reintento al recuperar conexión o volver a la web.
+// La referencia va en el asunto para reconocer un posible duplicado.
+const OUT='ygrPend',WEEK=6048e5;
+const box=()=>{try{return JSON.parse(localStorage.getItem(OUT)||'[]').filter(d=>Date.now()-d.t<WEEK)}catch{return[]}};
+const setBox=l=>{try{l.length?localStorage.setItem(OUT,JSON.stringify(l)):localStorage.removeItem(OUT)}catch{}};
+const drop=ref=>setBox(box().filter(d=>d.ref!==ref));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const once=async d=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);
+ try{const fd=new FormData();Object.entries(w3fData(d)).forEach(([k,v])=>fd.append(k,v));
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd,signal:c.signal});const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.success)throw Object.assign(new Error((j.message||'')+' '+r.status),{status:r.status})}finally{clearTimeout(tm)}};
+setBox(box()); // descarta las de más de 7 días
+const busy=new Map();
+const post=(d,native)=>{if(busy.has(d.ref))return busy.get(d.ref);
+ const p=(async()=>{let e;for(let i=0;i<3;i++){if(i)await wait(i*1500);if(!navigator.onLine){e=new Error('offline');break}
+   try{await once(d);drop(d.ref);return}catch(x){e=x;if(x.status>=400&&x.status<500&&x.status!==429)break}}
+  console.error('No se pudo enviar:',e);
+  if(native&&navigator.onLine&&e instanceof TypeError)return sendNative(d);
+  throw e})().finally(()=>busy.delete(d.ref));
+ busy.set(d.ref,p);return p};
+const pack=d=>({...d,ref:Date.now().toString(36).slice(-5).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase(),t:Date.now()});
+const send=d=>{setBox([...box().filter(x=>x.ref!==d.ref),d]);return post(d,true)};
+const toast=(txt,btn,fn)=>{document.getElementById('toast')?.remove();const t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:30;background:#0a6e7d;color:#fff;padding:14px 20px;border-radius:14px;font:600 16px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px);text-align:center';
+ t.textContent=txt;if(btn){const b=document.createElement('button');b.type='button';b.className='btn w';b.style.cssText='display:flex;margin:10px auto 0';b.textContent=btn;b.addEventListener('click',()=>{t.remove();fn()});t.append(b)}
+ document.body.append(t);if(!btn)setTimeout(()=>t.remove(),8000)};
+const flush=async()=>{const l=box();if(!l.length||!navigator.onLine)return;let left=0;
+ for(const d of l){try{await post(d);dispatchEvent(new CustomEvent('ygr-sent',{detail:d.ref}))}catch{left++}}
+ if(left)toast('Tienes una solicitud de viaje sin enviar.','Enviarla ahora',()=>{const d=box()[0];if(d)sendNative(d)});else toast('Ya enviamos la solicitud que tenías pendiente. Te contactamos pronto.')};
+const qs=new URLSearchParams(location.search);
+if(qs.get('enviado')==='1'){drop(qs.get('ref'));history.replaceState(null,'',location.pathname+'#contacto');toast('¡Solicitud enviada! Te contactamos, normalmente en menos de 24 horas.')}
+addEventListener('online',flush);addEventListener('pageshow',e=>{if(e.persisted&&box().length)location.reload()});
+flush();
 
 const usd=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 const rng=r=>'Desde US$ '+usd(r[1]);
@@ -380,32 +404,35 @@ destList.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a
 showH(0);
 
 // formulario
-const chips=document.getElementById('dchips');
-chips.innerHTML=Object.entries(R).map(([k,l])=>`<div class="grp">${l}</div><div class="chips">${D.filter(d=>d.r===k).map(d=>`<label><input type="checkbox" name="dest" value="${d.n}" id="dc-${d.id}">${d.n}</label>`).join('')}</div>`).join('')+`<div class="chips" style="margin-top:12px"><label><input type="checkbox" name="dest" value="Aún no lo sé" id="dc-x">Aún no lo sé</label></div>`;
+const sel=document.getElementById('fdest');
+sel.innerHTML='<option>Aún no lo sé</option>'+Object.entries(R).map(([k,l])=>`<optgroup label="${l}">${D.filter(d=>d.r===k).map(d=>`<option>${d.n}</option>`).join('')}</optgroup>`).join('')+'<option>Varios destinos</option>';
 const f=document.getElementById('f'),ok=document.getElementById('ok'),err=document.getElementById('ferr');
+let pkNote='';
 pkList.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;const p=P[b.dataset.pk];
- chips.querySelectorAll('input').forEach(c=>c.checked=c.value===dn(p.d).n);
- document.getElementById('fn').value=p.n;
- const x=document.getElementById('fx');if(!x.value.includes(p.t))x.value=('Me interesa el paquete "'+p.t+'". '+x.value).trim();
+ if(f.hidden)document.getElementById('again').click();
+ sel.value=dn(p.d).n;const x=document.getElementById('fx'),n='Me interesa el paquete "'+p.t+'" ('+p.n+' noches). ';
+ x.value=n+(pkNote&&x.value.startsWith(pkNote)?x.value.slice(pkNote.length):x.value);pkNote=n;
  document.getElementById('a-medida').scrollIntoView();document.getElementById('fname').focus({preventScroll:true});});
 const v=id=>document.getElementById(id).value.trim();
-let text='';
+const goodCt=c=>/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c)||/^\+?\d{10,15}$/.test(c.replace(/[\s().-]/g,''));
+let cur=null;
+const okT=document.getElementById('okT'),okP=document.getElementById('okP'),mb=document.getElementById('retry');
+const sent=()=>{const who=cur.nombre;okT.textContent='¡Solicitud enviada!';okP.textContent='Gracias, '+who+'. Te respondemos con una propuesta, normalmente en menos de 24 horas. Esto es lo que nos enviaste:';mb.hidden=true};
+const go=()=>{const d=cur;okT.textContent='Enviando…';okP.textContent='';mb.hidden=true;
+ send(d).then(()=>{if(cur===d)sent()}).catch(()=>{if(cur===d){okT.textContent='Todavía no se ha enviado';okP.textContent='Tu solicitud está guardada en este dispositivo. Pulsa Reintentar o vuelve a abrir esta web cuando tengas conexión y la enviaremos.';mb.hidden=false}})};
+addEventListener('ygr-sent',e=>{if(cur?.ref===e.detail)sent()});
 f.addEventListener('submit',e=>{e.preventDefault();
- const dest=[...chips.querySelectorAll('input:checked')].map(c=>c.value);
- const miss=[];if(!v('fname'))miss.push('tu nombre');if(!v('fp')&&!v('fe'))miss.push('un teléfono o email');
- if(miss.length){err.textContent='Falta '+miss.join(' y ')+'.';err.hidden=false;return}
+ const miss=[];if(!v('fname'))miss.push('tu nombre');if(!v('fct'))miss.push('un teléfono o email');
+ const bad=!miss.length&&!goodCt(v('fct'));
+ if(miss.length||bad){err.textContent=bad?'Revisa el contacto: escribe un email completo o un teléfono de al menos 10 dígitos.':'Falta '+miss.join(' y ')+'.';err.hidden=false;document.getElementById(v('fname')?'fct':'fname').focus();return}
  err.hidden=true;
- const fecha=v('fd')?v('fd').split('-').reverse().join('/'):'Flexible';
- text=['Hola YGR TRAVEL, quiero cotizar un viaje:','Destino: '+(dest.join(', ')||'Por definir'),'Salida: '+fecha+' · '+v('fn')+' noches','Viajeros: '+v('fa')+' adultos, '+v('fk')+' niños','Tipo: '+v('ft'),'Presupuesto por persona: US$ '+v('fb'),'Vuelo: '+v('fv')+(v('fc')?' desde '+v('fc'):''),v('fx')?'Notas: '+v('fx'):'','Nombre: '+v('fname'),v('fp')?'Teléfono: '+v('fp'):'',v('fe')?'Email: '+v('fe'):''].filter(Boolean).join('\n');
- const okT=document.getElementById('okT'),okP=document.getElementById('okP'),mb=document.getElementById('retry');
- document.getElementById('msg').textContent=text;okT.textContent='Enviando…';okP.textContent='';mb.hidden=true;
- f.hidden=true;ok.classList.add('on');ok.scrollIntoView({block:'nearest'});
- send({origen:'Formulario',nombre:v('fname'),telefono:v('fp'),email:v('fe'),destino:dest.join(', ')||'Por definir',mensaje:text})
-  .then(()=>{okT.textContent='¡Solicitud enviada!';okP.textContent='Gracias, '+v('fname')+'. Te respondemos con una propuesta, normalmente en menos de 24 horas. Esto es lo que nos enviaste:'})
-  .catch(()=>{okT.textContent='No se pudo enviar';okP.textContent='Revisa tu conexión e inténtalo de nuevo.';mb.hidden=false});
+ const ct=v('fct'),mail=/@/.test(ct),dest=sel.selectedIndex?sel.value:'Por definir';
+ const text=['Hola YGR TRAVEL, quiero cotizar un viaje:','Destino: '+dest,'Fechas: '+(v('fd')||'Flexibles'),v('fa')?'Viajeros: '+v('fa'):'','Presupuesto por persona, sin vuelo: '+v('fb'),v('fx')?'Notas: '+v('fx'):'','Nombre: '+v('fname'),'Contacto: '+ct].filter(Boolean).join('\n');
+ document.getElementById('msg').textContent=text;f.hidden=true;ok.classList.add('on');ok.scrollIntoView({block:'nearest'});
+ cur=pack({origen:'Formulario',nombre:v('fname'),telefono:mail?'':ct,email:mail?ct:'',destino:dest,mensaje:text});go();
 });
-document.getElementById('retry').addEventListener('click',()=>{ok.classList.remove('on');f.hidden=false;f.requestSubmit()});
-document.getElementById('again').addEventListener('click',()=>{ok.classList.remove('on');f.reset();chips.querySelectorAll('input').forEach(c=>c.checked=false);f.hidden=false});
+mb.addEventListener('click',go);
+document.getElementById('again').addEventListener('click',()=>{cur=null;pkNote='';ok.classList.remove('on');f.reset();f.hidden=false});
 // ---------- chatbot guiado ----------
 const cbox=document.getElementById('cbox'),clog=document.getElementById('clog'),cbOpen=document.getElementById('cbOpen'),cinp=document.getElementById('cinp');
 let step=null,lead={},started=false;
@@ -453,12 +480,12 @@ function pickDest(r){bot('¿Qué destino?',[...D.filter(d=>d.r===r).map(d=>({l:d
 function askDate(){step='fecha';bot('¿Cuándo te gustaría viajar'+(lead.n?'?':' y cuántas noches?')+' Por ejemplo: "'+(lead.n?'mediados de julio':'julio, 7 noches')+'".',[{l:'Fechas flexibles',f:()=>{lead.fecha='Flexibles';askPeople()}}])}
 function askPeople(){step='pax';bot('¿Cuántas personas viajan?',['1','2','3 o 4','5 o más'].map(x=>({l:x,f:()=>{lead.pax=x;askFrom()}})))}
 function askFrom(){step='salida';bot('¿Necesitas vuelo? Si es así, ¿desde qué ciudad sales?',[{l:'Sin vuelo',f:()=>{lead.vuelo='No';askBudget()}},{l:'Miami',f:()=>{lead.vuelo='Desde Miami';askBudget()}},{l:'Orlando',f:()=>{lead.vuelo='Desde Orlando';askBudget()}},{l:'Otra ciudad: la escribo',f:()=>bot('Escribe tu ciudad de salida.')}])}
-function askBudget(){step='budget';bot('¿Qué presupuesto tienes por persona, sin vuelo?',['Menos de US$ 1.000','US$ 1.000 a 2.000','US$ 2.000 a 3.500','Más de US$ 3.500','No lo sé'].map(x=>({l:x,f:()=>{lead.budget=x;askName()}})))}
+function askBudget(){step='budget';bot('¿Qué presupuesto tienes por persona, sin vuelo?',['Menos de US$ 1.500','US$ 1.500 a 3.000','US$ 3.000 a 5.000','Más de US$ 5.000','Aún no lo sé'].map(x=>({l:x,f:()=>{lead.budget=x;askName()}})))}
 function askName(){step='nombre';bot('¿Cómo te llamas?')}
 function askNotes(){step='notas';bot('¿Algo más que debamos saber? Por ejemplo: luna de miel, niños y edades, tipo de hotel. Escríbelo o pulsa "Nada más".',[{l:'Nada más',pri:1,f:()=>{lead.notas='';finish()}}])}
 function finish(){step=null;
  const t=['Hola YGR TRAVEL, quiero cotizar un viaje:','Destino: '+lead.dest,lead.n?'Noches: '+lead.n:'','Fechas: '+(lead.fecha||''),'Viajeros: '+(lead.pax||''),'Vuelo: '+(lead.vuelo||''),'Presupuesto por persona: '+(lead.budget||''),lead.notas?'Notas: '+lead.notas:'','Nombre: '+lead.nombre,'Contacto: '+lead.contacto].filter(x=>x&&!/: $/.test(x)).join('\n');
- bot('Perfecto, '+lead.nombre+'. Este es tu resumen:\n\n'+t.split('\n').slice(1).join('\n')+'\n\nAl enviar aceptas nuestra política de privacidad (enlace al pie de la web).',[{l:'Enviar solicitud',pri:1,f:()=>{bot('Enviando…');send({origen:'Chat',nombre:lead.nombre,telefono:/@/.test(lead.contacto)?'':lead.contacto,email:/@/.test(lead.contacto)?lead.contacto:'',destino:lead.dest,mensaje:t}).then(()=>bot('¡Listo! Recibimos tu solicitud. Te enviamos la propuesta, normalmente en menos de 24 horas.',[{l:'Volver al menú',f:()=>menu()}])).catch(()=>bot('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.',[{l:'Reintentar',f:finish,pri:1},{l:'Volver al menú',f:()=>menu()}]))}},{l:'Empezar de nuevo',f:()=>quote()}]);
+ bot('Perfecto, '+lead.nombre+'. Este es tu resumen:\n\n'+t.split('\n').slice(1).join('\n')+'\n\nAl enviar aceptas nuestra política de privacidad (enlace al pie de la web).',[{l:'Enviar solicitud',pri:1,f:()=>{const d=pack({origen:'Chat',nombre:lead.nombre,telefono:/@/.test(lead.contacto)?'':lead.contacto,email:/@/.test(lead.contacto)?lead.contacto:'',destino:lead.dest,mensaje:t});const go=()=>{bot('Enviando…');send(d).then(()=>bot('¡Listo! Recibimos tu solicitud. Te enviamos la propuesta, normalmente en menos de 24 horas.',[{l:'Volver al menú',f:()=>menu()}])).catch(()=>bot('No se pudo enviar ahora. Tu solicitud queda guardada en este dispositivo y la enviaremos cuando vuelvas a abrir la web con conexión. También puedes reintentar.',[{l:'Reintentar',f:go,pri:1},{l:'Volver al menú',f:()=>menu()}]))};go()}},{l:'Empezar de nuevo',f:()=>quote()}]);
 }
 document.getElementById('cin').addEventListener('submit',e=>{e.preventDefault();const t=cinp.value.trim();if(!t)return;cinp.value='';add(t,'u');clog.querySelectorAll('.qr').forEach(q=>q.remove());
  const low=norm(t);
